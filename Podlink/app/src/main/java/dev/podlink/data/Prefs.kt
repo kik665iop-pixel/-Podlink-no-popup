@@ -17,7 +17,7 @@ data class Settings(
     val earDetection: Boolean = true,
     val pauseOnOneBud: Boolean = true,
     val resumeOnReinsert: Boolean = true,
-    val popupOnLidOpen: Boolean = true,
+    val popupOnLidOpen: Boolean = false,
     val autoConnectOnLidOpen: Boolean = true,
     val alwaysScan: Boolean = true,           // scan even when not connected (needed for lid-open popup / auto-connect)
     val minRssi: Int = -85,
@@ -39,9 +39,9 @@ data class Settings(
     val statusBarSource: String = "lowest",  // lowest | left | right | case
     val notificationActions: Boolean = true,
     // popup
-    val popupOnConnect: Boolean = true,
+    val popupOnConnect: Boolean = false,
     val popupDurationSec: Int = 6,
-    val popupShowOnLockScreen: Boolean = true,
+    val popupShowOnLockScreen: Boolean = false,
     // scan compatibility
     val scanUnfiltered: Boolean = false,     // force software filtering (compatibility mode)
     val scanBalancedWhenConnected: Boolean = true,
