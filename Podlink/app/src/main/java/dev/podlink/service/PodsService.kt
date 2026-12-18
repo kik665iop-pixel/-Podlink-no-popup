@@ -393,7 +393,7 @@ class PodsService : Service() {
 
     // ---- popup & auto-connect ----------------------------------------------------------------
 
-    private fun showPopup(force: Boolean) {
+    private fun showPopup(force: Boolean) { return
         val now = System.currentTimeMillis()
         if (!force && now - lastPopupAt < 8_000) return
         if (!force && PodsRepo.state.value.appInForeground) return
