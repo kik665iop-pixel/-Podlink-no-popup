@@ -447,7 +447,10 @@ class PodsService : Service() {
         scope.launch {
             delay(2500) // let A2DP/HFP settle first
             if (monitor.connected.value?.device?.address != c.device.address) return@launch
-            val ok = aap.connect(c.device)
+            val ok = runCatching {
+    aap.connect(c.device)
+}.getOrDefault(false)
+
             db.event(if (ok) "aap_ok" else "aap_unsupported")
             if (ok) PodsRepo.emit(getString(R.string.ev_aap_ok))
         }
