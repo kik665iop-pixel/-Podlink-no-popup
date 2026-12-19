@@ -439,7 +439,7 @@ class PodsService : Service() {
 
     // ---- AAP -----------------------------------------------------------------------------------
 
-    private fun tryAap() {
+    private fun tryAap() { return
         val c = monitor.connected.value ?: return
         if (!settings.aapEnabled) return
         if (aapAttemptedFor == c.device.address) return
